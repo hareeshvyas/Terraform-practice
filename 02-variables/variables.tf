@@ -8,7 +8,11 @@ variable "ami_id" {
 
 variable "instance_type" {
     type = string
-    default = "t3.micro"
+    default = ""
+    validation {
+      condition     = contains(["t3.micro", "t3.small", "t3.medium"], var.instance_type)
+      error_message = "Allowed values are t3.micro, t3.small, or t3.medium."
+  }
 }   
 
 
